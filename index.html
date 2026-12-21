@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kulbaba</title>
+<title>Kulbaba — A One-Minute Breathing Ritual</title>
+<meta name="description" content="Let go of what weighs on you, or plant your words and let them grow. A private, one-minute interactive ritual with sound and 8 languages. Made by Liliia Inhul.">
+<!-- the card shown when the link is shared: Open Graph (LinkedIn, Telegram, Facebook), then Twitter / X -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kulbaba">
+<meta property="og:url" content="https://kulbaba.vercel.app/">
+<meta property="og:title" content="Kulbaba — A One-Minute Breathing Ritual">
+<meta property="og:description" content="Let go of what weighs on you, or plant your words and let them grow.">
+<meta property="og:image" content="https://kulbaba.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing dandelion covered in dew drops, beside the words: Kulbaba, a one-minute breathing ritual">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kulbaba — A One-Minute Breathing Ritual">
+<meta name="twitter:description" content="A one-minute interactive breathing ritual with sound and 8 languages.">
+<meta name="twitter:image" content="https://kulbaba.vercel.app/og-image.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -185,6 +200,17 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 .back:hover { color: var(--ink); }
 .done .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
 
+/* Who made it: one quiet line at the bottom, centred with the flower. It steps aside during the ritual,
+   where the buttons are, so a held finger never opens the link. */
+.credit {
+  position: absolute; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 4; margin: 0;
+  padding-inline: 16px max(16px, var(--langw, 0px)); text-align: center; pointer-events: none;
+  font: 600 13px/1.4 var(--body); color: var(--muted); text-shadow: 0 0 12px var(--halo), 0 0 3px var(--halo), 0 1px 2px var(--halo);
+  transition: opacity 0.8s ease, visibility 0s linear 0s;
+}
+.credit a { display: inline-block; padding-block: 8px; color: var(--ink); text-underline-offset: 3px; pointer-events: auto; }
+.app[data-mode="ritual"] .credit { opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
+
 /* which parts show in each moment of the ritual */
 .app:not([data-mode="ritual"]) .bar { opacity: 0; pointer-events: none; }
 .app:not([data-mode="ritual"]) .burden { opacity: 0; }
@@ -208,6 +234,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 .breath[data-state="phrase"] .b1 { display: inline-block; font-size: 0.78em; opacity: 0.85; animation: appear 0.9s ease both; }
 .breath[data-state="phrase"] .b1 { animation-delay: 0.5s; }
 .breath[data-state="phrase"] .b2 { display: block; margin-top: 0.1em; font-size: 1.1em; animation: appear 1.1s ease 1.1s both; }
+.breath[data-state="phrase"] .b3 {
+  display: block; margin-top: 0.5em; font: 600 15px/1.4 var(--body); letter-spacing: 0; color: var(--muted); text-wrap: balance;
+  animation: appear 1.1s ease 1.6s both;
+}
 @keyframes appear { from { opacity: 0; filter: blur(8px); translate: 0 8px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
 @keyframes inhale { from { scale: 0.92; letter-spacing: -0.01em; } to { scale: 1.06; letter-spacing: 0.05em; } }
 @keyframes exhale { from { scale: 1.04; letter-spacing: 0.05em; } to { scale: 0.98; letter-spacing: 0.16em; } }
@@ -290,7 +320,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 
   <p class="burden" id="burden" aria-live="polite"></p>
 
-  <p class="breath" id="breath" data-state="idle" aria-live="polite"><span class="b0"></span> <span class="b1"></span><span class="b2"></span></p>
+  <p class="breath" id="breath" data-state="idle" aria-live="polite"><span class="b0"></span> <span class="b1"></span><span class="b2"></span><span class="b3"></span></p>
 
   <footer class="bar">
     <p class="howto" id="howto"><b>Press and hold Blow</b> — breathe in, then blow your words away.</p>
@@ -346,6 +376,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
       <button class="link" id="switchMood" type="button">Change mood</button>
     </div>
   </section>
+
+  <p class="credit" lang="en" dir="ltr">Kulbaba · Made by <a href="https://www.linkedin.com/in/liliia-inhul" target="_blank" rel="noopener">Liliia Inhul</a> · Built with Claude</p>
 
   <nav class="langs" id="langs" role="radiogroup" aria-label="Language"></nav>
 </div>
@@ -426,6 +458,7 @@ const PHRASES = {
 const I18N = {
   uk: {
     kicker: "Кульбаба · ритуал на одну хвилину", feel: "Як ти почуваєшся?",
+    pause: "Хвилинний ритуал дихання й рефлексії.",
     heavyLabel: "Важко", heavySub: "Здмухни те, що гнітить", lightLabel: "Легко", lightSub: "Посади свої слова — і нехай проростуть",
     back: "← Інший настрій", note: "Твої слова залишаються лише на цьому пристрої.", skip: "Або просто подихати",
     again: "Ще раз", switchMood: "Змінити настрій",
@@ -444,6 +477,7 @@ const I18N = {
   },
   en: {
     kicker: "Kulbaba · a one-minute ritual", feel: "How do you feel?",
+    pause: "A one-minute breathing & reflection ritual.",
     heavyLabel: "Heavy", heavySub: "Blow away what weighs on you", lightLabel: "Light", lightSub: "Plant your words and let them grow",
     back: "← Change mood", note: "Your words stay on this device.", skip: "Or just breathe",
     again: "Again", switchMood: "Change mood",
@@ -462,6 +496,7 @@ const I18N = {
   },
   fr: {
     kicker: "Kulbaba · un rituel d’une minute", feel: "Comment te sens-tu ?",
+    pause: "Un rituel d’une minute pour respirer et réfléchir.",
     heavyLabel: "Lourd", heavySub: "Souffle ce qui te pèse", lightLabel: "Léger", lightSub: "Plante tes mots et laisse-les pousser",
     back: "← Changer d’humeur", note: "Tes mots restent sur cet appareil.", skip: "Ou simplement respirer",
     again: "Encore", switchMood: "Changer d’humeur",
@@ -480,6 +515,7 @@ const I18N = {
   },
   es: {
     kicker: "Kulbaba · un ritual de un minuto", feel: "¿Cómo te sientes?",
+    pause: "Un ritual de un minuto para respirar y reflexionar.",
     heavyLabel: "Pesado", heavySub: "Sopla lo que te pesa", lightLabel: "Ligero", lightSub: "Planta tus palabras y deja que crezcan",
     back: "← Cambiar de ánimo", note: "Tus palabras se quedan en este dispositivo.", skip: "O solo respirar",
     again: "Otra vez", switchMood: "Cambiar de ánimo",
@@ -498,6 +534,7 @@ const I18N = {
   },
   ja: {
     kicker: "Kulbaba · 一分間の儀式", feel: "今の気分は？",
+    pause: "呼吸とふり返りの一分間。",
     heavyLabel: "重い", heavySub: "心の重さを吹き飛ばす", lightLabel: "軽い", lightSub: "言葉を植えて、育てよう",
     back: "← 気分を選び直す", note: "言葉はこの端末の中だけに残ります。", skip: "ただ呼吸する",
     again: "もう一度", switchMood: "気分を変える",
@@ -516,6 +553,7 @@ const I18N = {
   },
   zh: {
     kicker: "Kulbaba · 一分钟的仪式", feel: "你现在感觉怎么样？",
+    pause: "一分钟的呼吸与自省仪式。",
     heavyLabel: "沉重", heavySub: "把压在心上的吹走", lightLabel: "轻松", lightSub: "种下你的话语，让它们生长",
     back: "← 换一种心情", note: "你的文字只留在这台设备上。", skip: "或者只是呼吸",
     again: "再来一次", switchMood: "换一种心情",
@@ -534,6 +572,7 @@ const I18N = {
   },
   hi: {
     kicker: "Kulbaba · एक मिनट की रस्म", feel: "आप कैसा महसूस कर रहे हैं?",
+    pause: "साँस और आत्मचिंतन की एक मिनट की रस्म।",
     heavyLabel: "भारी", heavySub: "जो बोझ है, उसे उड़ा दें", lightLabel: "हल्का", lightSub: "अपने शब्द रोपें और उन्हें बढ़ने दें",
     back: "← मूड बदलें", note: "आपके शब्द इसी डिवाइस पर रहते हैं।", skip: "या बस साँस लें",
     again: "फिर से", switchMood: "मूड बदलें",
@@ -552,6 +591,7 @@ const I18N = {
   },
   ar: {
     kicker: "Kulbaba · طقس لدقيقة واحدة", feel: "كيف تشعر؟",
+    pause: "طقس من دقيقة واحدة للتنفّس والتأمّل.",
     heavyLabel: "ثقيل", heavySub: "انفخ ما يثقل قلبك", lightLabel: "خفيف", lightSub: "ازرع كلماتك ودعها تنمو",
     back: "→ غيّر مزاجك", note: "كلماتك تبقى على هذا الجهاز فقط.", skip: "أو تنفّس فقط",
     again: "مرة أخرى", switchMood: "غيّر مزاجك",
@@ -2414,8 +2454,8 @@ function setWord() {
 // press = "Breathe in", blowing = "Breathe out", release after a real blow = the whole phrase; idle = nothing.
 const guide = {
   el: $("breath"), state: "idle", since: 0, timer: 0,
-  fill() { // breathe in, breathe out, then this mood's closing line
-    const p = [PHRASES[langId][0], analyser ? MIC_TEXT[langId].light.out : PHRASES[langId][1], I18N[langId][mood].closing];
+  fill() { // breathe in, breathe out, this mood's closing line, then what this place is
+    const p = [PHRASES[langId][0], analyser ? MIC_TEXT[langId].light.out : PHRASES[langId][1], I18N[langId][mood].closing, I18N[langId].pause];
     this.el.querySelectorAll("span").forEach((s, i) => { s.textContent = p[i]; });
     this.el.dir = langId === "ar" ? "rtl" : "ltr";
   },
